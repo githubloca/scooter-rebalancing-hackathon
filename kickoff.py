@@ -73,7 +73,7 @@ def smoke(benchmarks):
     return 0
 
 
-def solve(case_path, output, reroute_output):
+def solve(case_path, output, reroute_output, planner="genetic"):
     try:
         from dispatch import build_stop_plan
         from routing import Router
@@ -86,7 +86,12 @@ def solve(case_path, output, reroute_output):
     case = read_json(case_path)
     router = Router(case)
     stops = build_stop_plan(case, router)
-    result = execute_plan(case, stops, router)
+    if planner == "genetic":
+        from course_planner import simulate_with_course_planner
+
+        result = simulate_with_course_planner(case, stops, router)
+    else:
+        result = execute_plan(case, stops, router)
     require_explicit_paths(result.solution)
     reroute_output = reroute_output or output.with_name(output.stem + ".reroutes.json")
     if output.resolve() == reroute_output.resolve():
@@ -118,6 +123,8 @@ def main():
     solve_parser.add_argument("case", type=Path)
     solve_parser.add_argument("--output", type=Path, required=True)
     solve_parser.add_argument("--reroutes", type=Path)
+    solve_parser.add_argument("--planner", choices=("genetic", "greedy"), default="genetic",
+                              help="Choose the course GA or the greedy baseline")
 
     check_parser = commands.add_parser("check", help="Verify explicit paths with the shared evaluator")
     check_parser.add_argument("case", type=Path)
@@ -130,7 +137,7 @@ def main():
         if args.command == "smoke":
             return smoke(args.benchmarks)
         if args.command == "solve":
-            return solve(args.case, args.output, args.reroutes)
+            return solve(args.case, args.output, args.reroutes, args.planner)
         return check(args)
     except (ValueError, KeyError, TypeError, OSError, NotImplementedError) as error:
         print(f"Error: {error}", file=sys.stderr)
