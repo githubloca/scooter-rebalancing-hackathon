@@ -1,14 +1,14 @@
-# Замеры и защита
+# QA, benchmark measurements and defense
 
-1. Открой `vizualizator.html` от SOS. Загрузи `fixtures/edge_closure_detour.json` как Case и `fixtures/reference_solution.json` как Solution. Ожидаемый результат контрольного решения — **8 мин, 4,9 км, дефицит 0**. На 1-й минуте закрывается `X_D`, первый фургон выбирает объезд на 2-й минуте из узла `X`.
-2. После интеграции загрузи **ваши** файлы решения и журнала. Выведи те же метрики в консоли. Запись в журнале должна идти из симуляции и совпадать с тем, что видно в демо.
-3. Заполни таблицу по фактическим выводам. Для неполного решения укажи остаток дефицита или текст ошибки. Сохрани выходные файлы контрольного и как минимум одного основного сценария для репетиции.
+1. Open the updated SOS visualizer from the QA kit. Load fixtures/edge_closure_detour.json as Case and fixtures/reference_solution.json as Solution. The published reference finishes in 8 min and 4.90 km with zero unmet target. X_D closes at minute 1. The first van reroutes at minute 2 from X.
+2. After integration, run the team's solver and shared evaluator on the closure case and the team's easy, medium and hard scenarios. Load the team's Case, Solution and Reroute log into SOS. Match the reroute time, position and edge sequences to the simulator output and check that the actual traveled path is preserved.
+3. Record only observed output. For an incomplete case, record the remaining deficit or error. Preserve evidence and commands for the defense.
 
-| Сценарий | Complete | Дефицит | Минуты последнего фургона | Суммарные км | Команда или файл замера |
-|---|---|---|---|---|---|
-| Наш `edge_closure_detour` | | | | | |
-| Наш `easy_morning_s11` | | | | | |
-| Наш medium | | | | | |
-| Наш hard | | | | | |
+| Team case | Complete | Unmet target | Makespan (min) | Total distance (km) | Reroutes | Command or result file |
+|---|---|---|---|---|---|---|
+| edge_closure_detour | | | | | | |
+| easy_morning_s11 | | | | | | |
+| Medium case (add ID) | | | | | | |
+| Hard case (add ID) | | | | | | |
 
-В презентации предусмотрите постановку, реальные обязанности пяти человек, алгоритмы, результаты, сильные стороны и ограничения, дальнейшие улучшения, ссылку на репозиторий и упоминание SOS и общего бенчмарка. На демо покажите путь до перекрытия, момент пересчёта и новый путь. Заполнение таблицы вручную подходит для первых нескольких прогонов. Автоматизацию добавляйте, если она экономит время на серии тестов.
+Cover the problem, team contributions, algorithms, measured results, strengths and limitations, future improvements and source link. Credit the shared benchmark and the SOS visualizer. In the demo, show the route before closure, the reroute event and the new route. Confirm the submission format and time against the lecture and Moodle. Keep the repository private through the deadline and follow the course instruction for visibility after the deadline.
