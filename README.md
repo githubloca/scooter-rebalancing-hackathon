@@ -4,11 +4,13 @@ Python 3.10+ starter for the Innopolis Introduction to AI hackathon. The prototy
 
 ## Start here
 
-- [Five participant packages](/githubloca/scooter-rebalancing-hackathon/releases/tag/team-starter) — each ZIP contains a role prompt, the common starter, and checks.
+- [Five participant packages](https://github.com/githubloca/scooter-rebalancing-hackathon/releases/tag/team-workflow) — each ZIP contains a role prompt, the common starter, and checks.
 - [Team interfaces and commands](START.md)
 - [Shared benchmarks v2](https://chatgpt.com/library?file_id=libfile_f6f674b0d8e88191837216b12fdd6980&account_id=personal) — unpack beneath `.local/` and run `python kickoff.py smoke`.
 
 ## Team branches
+
+See [AGENTS.md](AGENTS.md) for branch ownership, independent checks, and PR rules.
 
 - `02-dispatch`: `dispatch.py`
 - `03-routing`: `routing.py`
