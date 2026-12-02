@@ -1,0 +1,26 @@
+name: Team PR checks
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  role-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check Python syntax and the assigned component
+        env:
+          ROLE_BRANCH: ${{ github.head_ref }}
+        run: |
+          python3 -m compileall -q contracts.py kickoff.py dispatch.py routing.py simulation.py checks
+          case "$ROLE_BRANCH" in
+            02-dispatch) python3 checks/check_role.py dispatch ;;
+            03-routing) python3 checks/check_role.py routing ;;
+            04-simulation) python3 checks/check_role.py simulation ;;
+            *) printf '%s\n' "Syntax passed. Captain or QA verification is recorded in the PR." ;;
+          esac
