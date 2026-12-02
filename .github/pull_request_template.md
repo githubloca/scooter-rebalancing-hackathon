@@ -1,17 +1,16 @@
-## Роль и результат
+## Role and scope
 
-Участник / ветка:
+- Issue and role branch
+- Changes and the shared interfaces affected
+- Exact tested commit SHA
 
-Что изменилось:
+## Verification
 
-## Проверка
+- Commands and scenario names
+- Actual output, including completion and applicable metrics
+- Remaining failures or blockers
 
-Команда и сценарий:
+## Captain handoff
 
-Фактический вывод:
-
-Что осталось проверить:
-
-## Для защиты
-
-Коротко о моём вкладе и ключевом решении:
+- Next acceptance item
+- One sentence on the contributor's work for the defense
