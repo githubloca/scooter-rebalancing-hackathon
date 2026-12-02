@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "id": "easy_morning_s11",
   "difficulty": "easy",
   "period": "morning",
   "day_type": "weekday",
@@ -9,27 +10,27 @@
   "nodes": [
     {
       "id": "n000",
-      "x_km": 0,
-      "y_km": 0
+      "x_km": 0.0,
+      "y_km": 0.0
     },
     {
       "id": "n001",
       "x_km": 0.65,
-      "y_km": 0
+      "y_km": 0.0
     },
     {
       "id": "n002",
       "x_km": 1.3,
-      "y_km": 0
+      "y_km": 0.0
     },
     {
       "id": "n003",
       "x_km": 1.9500000000000002,
-      "y_km": 0
+      "y_km": 0.0
     },
     {
       "id": "n004",
-      "x_km": 0,
+      "x_km": 0.0,
       "y_km": 0.65
     },
     {
@@ -290,7 +291,6 @@
       }
     }
   ],
-  "id": "easy_morning_s11",
   "stations": [
     {
       "id": "s000",

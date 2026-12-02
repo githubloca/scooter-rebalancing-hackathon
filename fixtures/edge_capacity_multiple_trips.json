@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "id": "edge_capacity_multiple_trips",
   "difficulty": "edge",
   "period": "morning",
   "day_type": "weekday",
@@ -145,7 +146,6 @@
       }
     }
   ],
-  "id": "edge_capacity_multiple_trips",
   "stations": [
     {
       "id": "a",
