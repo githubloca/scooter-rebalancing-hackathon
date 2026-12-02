@@ -1,24 +1,21 @@
-# Scooter hackathon — совместная работа
+# Scooter rebalancing hackathon
 
-Приватный репозиторий команды — `githubloca/scooter-rebalancing-hackathon`. Общая ветка — `main`. Рабочая задача и пакет назначаются участником 1. Команда использует Python 3.10+, стандартную библиотеку и общие `benchmarks_v2`. Требования к данным и интерфейсам — в [START.md](START.md).
+Use Python 3.10+ and the standard library. Use the private team repository and the shared benchmark suite. Write code comments, documentation, issues, PR descriptions and review responses in English. Start with the [English role kit](https://github.com/githubloca/scooter-rebalancing-hackathon/releases/tag/team-en) and the interfaces in [START.md](START.md).
 
-## Роли и границы изменений
-
-| Участник | Рабочая ветка | Что сдаёт | Локальная проверка |
+| Role | Branch | Deliverable | Acceptance check |
 |---|---|---|---|
-| 1 | `01-integration` | Интеграция, общие команды и проверки. Итоговые коммиты через PR. | `python kickoff.py smoke` |
-| 2 | `02-dispatch` | `dispatch.py` | `python checks/check_role.py dispatch` |
-| 3 | `03-routing` | `routing.py` | `python checks/check_role.py routing` |
-| 4 | `04-simulation` | `simulation.py` | `python checks/check_role.py simulation` |
-| 5 | `05-qa-demo` | `QA_Demo_Runbook.md`, фактические замеры и материал для защиты | Контрольный Case + Solution в SOS, затем вывод общего оценщика |
+| 1. Captain and integration | 01-integration | Common CLI, integration and submission evidence | python kickoff.py smoke, then team solve and check |
+| 2. Dispatch | 02-dispatch | dispatch.py | python checks/check_role.py dispatch |
+| 3. Routing | 03-routing | routing.py | python checks/check_role.py routing |
+| 4. Simulation | 04-simulation | simulation.py | python checks/check_role.py simulation |
+| 5. QA and demo | 05-qa-demo | QA runbook, benchmark evidence and defense material | Validate team output and replay Case + Solution in SOS |
 
-Каждый рабочий сеанс начинает с проверки репозитория и ветки. Если рабочая ветка уже содержит изменения участника, продолжай в ней. Локальные незакоммиченные файлы сохраняй. Общий контракт в `contracts.py` и `START.md` меняется по согласованию с интегратором. Компоненты 2–4 используют заглушки и контрольные данные из `checks/` для независимых проверок.
+## Working sessions
 
-## Как сдавать результат
+Read the assigned issue, inspect the local branch and fetch the latest references. Keep uncommitted work. Read the newest captain review on the existing PR and address the oldest unresolved acceptance item. Keep changes in the assigned files. Coordinate changes to contracts.py and START.md with the captain.
 
-1. Реализуй и проверь свой участок. Запиши фактический вывод проверок. Используй имя сценария при описании результата. Пометь любой ещё не проверенный сценарий отдельно.
-2. Если инструменты Git и доступ к репозиторию доступны, закоммить только свою работу, отправь свою ветку и открой один PR в `main`. Используй его же для исправлений. Ответь ссылкой на PR или на ветку, если создать PR технически не получилось.
-3. При работе в отдельном чате без GitHub используй файлы из своего ZIP. Верни изменённые файлы, точную команду, фактический вывод и оставшиеся ограничения. Участник переносит изменения в свою ветку через Git или GitHub.
-4. В `main` сливает только интегратор после ревью. Интегратор сохраняет ветки участников, проверяет интерфейсы и объединяет три модуля для общего `solve` и `check`. Общая контрольная точка — решение `edge_closure_detour` с явными `edge_ids`, реальным пересчётом пути и `complete: true`.
+Run the role check, record actual commands and output, push the role branch and open one PR to main. Push revisions to that same PR. Put the verified head SHA, case name, result and current blocker in the PR. The GitHub check responds to PR events. For a later ChatGPT session, attach RESUME.md and open the existing branch and PR. A teammate without GitHub tools can return their patch and test output for their repository collaborator to apply.
 
-Первый контроль `kickoff.py smoke` измеряет опубликованное эталонное решение. Результаты команды появляются после её собственного запуска и записываются отдельно. В презентацию идут фактические значения, включая `makespan_minutes` и `distance_km`, и реальный журнал объездов. Визуализатор SOS указывается как внешняя функциональность.
+## Captain review
+
+Review the current head SHA, scoped files, interfaces, benchmark evidence and relevant automatic checks. Give the author actionable English feedback and a retest command. Verify the integrated solver on easy, medium and hard cases and on edge_closure_detour. For the closure case, require a reroute with explicit edge_ids and complete: true. Run the common solve/check flow before accepting final results. Distinguish reference smoke results from team metrics. Record actual makespan_minutes, distance_km, completion and reroutes, and credit the SOS visualizer. Follow the lecture and Moodle submission requirements. Only the captain integrates into main after review.
