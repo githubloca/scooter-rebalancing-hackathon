@@ -27,4 +27,4 @@ execute_plan(case: Case, stop_plan: StopPlan, router: Router) -> SimulationResul
 
 ## Рабочий цикл
 
-Участник 1 проверяет и сливает изменения. Участники 2–4 владеют `dispatch.py`, `routing.py` и `simulation.py` соответственно. Участник 5 отвечает за замеры и демонстрацию. Свой промпт и отдельные проверки лежат в [архивах для команды](/githubloca/scooter-rebalancing-hackathon/releases/tag/team-starter). В PR укажите команду запуска, реальный результат и ограничения.
+Участник 1 проверяет и сливает изменения. Участники 2–4 владеют `dispatch.py`, `routing.py` и `simulation.py` соответственно. Участник 5 отвечает за замеры и демонстрацию. Свой промпт и отдельные проверки лежат в [архивах для команды](https://github.com/githubloca/scooter-rebalancing-hackathon/releases/tag/team-workflow). В PR укажите команду запуска, реальный результат и ограничения.
