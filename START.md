@@ -1,29 +1,24 @@
-# Старт проекта по самокатам
+# Project setup and component contracts
 
-Программа читает сценарий `benchmarks_v2`, распределяет перевозки между фургонами, строит пути и перестраивает их при перекрытии. На выходе нужны решение с фактически пройденными дорогами, журнал перестроений и результаты общей проверки. Для демо используем визуализатор SOS с полем **Reroute log**.
+The solver reads a shared benchmarks_v2 case, assigns scooter moves to vans, routes them over the road network and reroutes around closures. It writes the actual routes, a separate reroute log and common evaluator results. Use the updated SOS visualizer with its **Reroute log** input for the demo.
 
-## Первый запуск
+## Run the workflow
 
-Нужен Python 3.10 или новее. Распакуйте `benchmarks_v2.zip` так, чтобы файл проверяющего скрипта лежал в `.local/benchmarks_v2/benchmark.py`. Корень проекта содержит `kickoff.py`. Архив тестов и исходный HTML можно взять из чата команды.
+Use Python 3.10 or newer. Download the [shared benchmark suite](https://github.com/githubloca/scooter-rebalancing-hackathon/releases/download/team-workflow/benchmarks_v2.zip) and extract it so that the evaluator is at .local/benchmarks_v2/benchmark.py. Run these commands from the repository root.
 
-```powershell
+~~~powershell
 python kickoff.py smoke
-```
-
-Контрольный ответ из общего архива — `Complete: True`, 0 дефицита, 8.00 мин, 4.90 км, 1 автоматическое перестроение. Это проверка окружения и опубликованного решения. Для интеграции своего решения нужны три командных модуля.
-
-```powershell
 python kickoff.py solve .local/benchmarks_v2/cases/edge_closure_detour.json --output outputs/closure.json
 python kickoff.py check .local/benchmarks_v2/cases/edge_closure_detour.json outputs/closure.json --metrics outputs/closure.metrics.json
-```
+~~~
 
-`solve` сохранит также `outputs/closure.reroutes.json`. Для демо откройте HTML SOS и загрузите один и тот же сценарий, `closure.json` и `closure.reroutes.json`. Сначала проверьте, что в журнале есть пересчёт, действительно выполненный вашим кодом. Результаты своего решателя могут отличаться от контрольного примера.
+Smoke checks the published reference answer: Complete: True, zero unmet target, 8.00 min, 4.90 km, one reroute. Team results come from the team's solve and check commands after integration. Open the SOS HTML and load the same Case JSON, then closure.json and closure.reroutes.json. Verify that the reported reroute was performed by the team solver.
 
-## Общий интерфейс
+## Shared Python interface
 
-`contracts.py` содержит `Case` (исходный словарь JSON), `Stop`, `StopPlan`, `PathResult` и `SimulationResult`. Узлы графа и станции — разные сущности. В `Stop` хранится идентификатор станции, при поиске пути используется её `node_id`.
+contracts.py defines Case (the input JSON dictionary), Stop, StopPlan, PathResult and SimulationResult. Stops refer to station IDs; route searches use the stations' node_id values.
 
-```python
+~~~python
 # routing.py
 class Router:
     def __init__(self, case: Case): ...
@@ -36,13 +31,10 @@ def build_stop_plan(case: Case, router: Router) -> StopPlan: ...
 
 # simulation.py
 def execute_plan(case: Case, stop_plan: StopPlan, router: Router) -> SimulationResult: ...
-```
+~~~
 
-### Договорённости для соединения модулей
-
-- **Поиск пути.** `Router.find` использует направленные дороги и `travel_minutes[case["period"]]`. Если текущий узел совпадает с целью, результат — пустой путь и две нулевые метрики. Если пути нет, результат — `None`. Закрытые дороги задаёт вызывающий код, время и события отслеживает симуляция. Длина пути — сумма `distance_km` его дорог.
-- **Распределение.** `StopPlan` имеет вид `{"v0": [Stop("a", pickup=6), Stop("d", drop=6)]}`. Участник распределения резервирует общий избыток и дефицит при назначении, чтобы фургоны не пытались взять одни и те же самокаты. Для первой версии каждый рейс — забрать в зоне с избытком и выгрузить в зоне с дефицитом, при необходимости сделать несколько рейсов. Планировщик использует оценки маршрутизатора, симулятор уточняет время с перекрытиями.
-- **Симуляция.** Фургоны движутся параллельно. Событие к моменту въезда в ребро учитывается уже на этом шаге. Если машина заехала на дорогу раньше закрытия, она заканчивает этот участок, затем меняет оставшийся путь из следующего узла. Сначала выгрузка, потом загрузка. В случае недостижимости, нарушения загрузки или срока верните понятную ошибку с ID фургона или остановки. Проверяющий скрипт подтвердит, что все остановки посещены, запасы доведены до цели и фургоны пустые.
-- **Файлы на выходе.** В `SimulationResult.solution` только `routes`. В каждой записи `truck_id` и `stops`. В каждой остановке `station_id`, `pickup`, `drop`, `edge_ids` с полным фактически пройденным участком от предыдущей остановки или начального узла. Если пересчёт случился посередине участка, в `edge_ids` сохраняются и уже пройденные дороги, и объезд. Для остановки в текущем узле нужен `[]`.
-- **Журнал объездов.** В `SimulationResult.reroutes` лежит список записей с `at_minute`, `truck_id`, `node_id`, `station_id`, `closed_edge_ids`, `old_edge_ids`, `new_edge_ids`. Старый и новый пути относятся к оставшемуся участку от узла перестроения. Запись создаётся при настоящем пересчёте. `kickoff.py` самостоятельно обернёт список в `{"reroutes": [...]}` и запишет его отдельно.
-
+- **Routing.** Use directed edges weighted by travel_minutes for case["period"]. When start equals goal, return an empty route with zero time and distance. Return None when unreachable. Exclude closed_ids supplied by the caller. Compute distance from the traversed edges.
+- **Dispatch.** A StopPlan maps a van to ordered stops, for example {"v0": [Stop("a", pickup=6), Stop("d", drop=6)]}. Reserve shared surplus and deficit across vans. Split loads into trips as needed. Dispatch uses route estimates; simulation accounts for closure times.
+- **Simulation.** Vans run in parallel. A closure at or before entry blocks that edge. A van already on the edge can finish it and recalculate the remaining path at the next node. Drop before pickup. If unreachable, over capacity, or over deadline, report a useful error with the van or station ID. The shared evaluator verifies visits, target inventories and empty vans.
+- **Solution.** SimulationResult.solution contains routes with truck_id and stops. Each stop contains station_id, pickup, drop and edge_ids in actual traversal order from the prior stop or starting node. Include the roads already traveled before a reroute and the detour roads. Use [] for a stop already at the current node.
+- **Reroutes.** SimulationResult.reroutes contains at_minute, truck_id, node_id, station_id, closed_edge_ids, old_edge_ids and new_edge_ids for real route changes. Old and new paths describe the remaining leg from the reroute node. kickoff.py writes this separately as {"reroutes": [...]}.
